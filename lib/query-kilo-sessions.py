@@ -11,15 +11,15 @@ import json
 import os
 import sqlite3
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 DEFAULT_DB = os.path.join(os.path.expanduser('~'), '.local', 'share', 'kilo', 'kilo.db')
 
 
 def day_bounds(date_str):
     d = datetime.strptime(date_str, '%Y-%m-%d')
-    start = int(datetime(d.year, d.month, d.day, tzinfo=timezone.utc).timestamp() * 1000)
-    end = int(datetime(d.year, d.month, d.day + 1, tzinfo=timezone.utc).timestamp() * 1000)
+    start = int(datetime(d.year, d.month, d.day, tzinfo=UTC).timestamp() * 1000)
+    end = int(datetime(d.year, d.month, d.day + 1, tzinfo=UTC).timestamp() * 1000)
     return start, end
 
 
